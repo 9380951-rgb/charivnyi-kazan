@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Чарівний казан</title>
+<meta name="claude:search" content="Мобільний застосунок-гра для дітей і підлітків: обираєш продукти, кидаєш у чарівний казан і отримуєш святковий новорічний рецепт із чудернацькою назвою. Кожен крок має час і ознаки готовності, інструменти залежать від віку, алергени позначені. Є ремікси рецептів, колекція страв, челенджі, рівні кухаря і поради Шефа Ложки про спокійне ставлення до їжі.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF6EA,#0C1A15);--card:light-dark(#FFFFFF,#15291F);--ink:light-dark(#16241E,#F3EEE4);--mute:light-dark(#5B6862,#A7B3AC);--line:light-dark(#EBDDC8,#26392F);--pine:#0F4A3A;--pine2:#0A3A2D;--man:#FF7A1A;--man2:light-dark(#B84A05,#FFA45C);--cran:light-dark(#C41E3A,#FF6B80);--cranbg:light-dark(#FDE8EB,#3A1820);--soft:light-dark(#FFEBD6,#2B2318);--ok:light-dark(#0F6B4F,#7FD3B0);--h:'Unbounded',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--pine2) radial-gradient(circle at 20% 30%,#ffffff14 0 2px,transparent 3px) 0 0/46px 46px;color:var(--ink);font:16px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:1.1;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--man);outline-offset:2px}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{max-width:440px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pine);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-family:var(--h);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.lv{display:flex;align-items:center;gap:8px;background:#ffffff1f;border-radius:999px;padding:6px 12px 6px 6px;min-height:44px;font-weight:800;font-size:13px}
+.lv b{background:var(--man);color:#1A0E04;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-family:var(--h);font-size:13px}
+.bar{height:8px;border-radius:9px;background:#ffffff33;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--man);border-radius:9px}
+.lv .bar{width:54px}
+.hero{background:var(--pine) radial-gradient(circle at 15% 20%,#ffffff22 0 2px,transparent 3px) 0 0/38px 38px;color:#fff;padding:8px 18px 26px;text-align:center;border-radius:0 0 30px 30px}
+.hero h1{font-size:clamp(24px,7vw,30px);margin:6px 0 0}
+.pot{width:100%;max-width:330px;display:block;margin:4px auto 0;overflow:visible}
+.tk{transform-box:fill-box;transform-origin:center;animation:bob 2.6s ease-in-out infinite}
+.b{transform-box:fill-box;animation:up 2.4s ease-in infinite}
+.fl{transform-box:fill-box;transform-origin:bottom;animation:fl .5s ease-in-out infinite alternate}
+.pot.brewing .tk{animation:dive .8s ease-in forwards}
+.pot.brewing .liq{transform-box:fill-box;transform-origin:center;animation:swirl .8s ease-in-out}
+@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes up{from{transform:translateY(0);opacity:.9}to{transform:translateY(-46px);opacity:0}}
+@keyframes fl{to{transform:scaleY(.82)}}
+@keyframes dive{to{transform:translateY(60px) scale(.15);opacity:0}}
+@keyframes swirl{50%{transform:scale(1.12);filter:brightness(1.4)}}
+.picked{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 16px;min-height:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#ffffff1f;color:#fff;border-radius:999px;padding:8px 10px 8px 14px;font-weight:700;font-size:14px;min-height:40px}
+.chip .ic{width:16px;height:16px}
+.brew{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--man);color:#1A0E04;font-family:var(--h);font-weight:700;font-size:16px;border-radius:999px;padding:16px 30px;min-height:56px;box-shadow:0 6px 0 #B84E06;transition:transform .1s}
+.brew:active{transform:translateY(4px);box-shadow:0 2px 0 #B84E06}
+.brew:disabled{opacity:.45;cursor:default}
+.hint{margin-top:12px;font-size:14px;opacity:.85}
+</style>
+
+<style>
+.sec{padding:24px 18px 4px}
+.sec>h2{font-size:19px;margin-bottom:12px}
+.sec>.sub{color:var(--mute);font-size:15px;margin:-6px 0 14px}
+.cats{display:flex;gap:8px;margin:0 -18px 14px;padding:0 18px}
+.cat{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;min-height:44px}
+.cat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.tile{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .12s}
+.tile svg{width:54px;height:54px}
+.tile .n{font-size:13px;font-weight:800;line-height:1.2;text-align:center}
+.tile.on{border-color:var(--man);background:var(--soft);transform:scale(.97)}
+.tile .wa{position:absolute;top:6px;right:6px;color:var(--cran)}
+.tile .wa .ic{width:16px;height:16px}
+.tile.on::after{content:"";position:absolute;top:6px;left:6px;width:18px;height:18px;border-radius:50%;background:var(--man) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A0E04' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.tips{display:flex;gap:12px;margin:0 -18px;padding:0 18px 8px;scroll-snap-type:x mandatory}
+.tip{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.tip p{font-size:15px;font-weight:700}
+.chef{flex:none}
+</style>
+
+<style>
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:56px;font-size:13px;font-weight:800;color:var(--mute);border-radius:14px}
+.nav button .ic{width:24px;height:24px}
+.nav button.on{color:var(--ink)}
+.nav button.on .ic{color:var(--man)}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-140%);max-width:min(400px,92vw);background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 18px;font-weight:800;font-size:15px;z-index:50;transition:transform .3s;box-shadow:0 10px 30px #0004;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+
+<style>
+.sheet{position:fixed;inset:0;max-width:440px;margin:0 auto;background:var(--bg);overflow-y:auto;z-index:20;animation:sl .28s ease-out}
+@keyframes sl{from{transform:translateY(30px);opacity:0}}
+.rh{background:var(--pine) radial-gradient(circle at 80% 20%,#ffffff22 0 2px,transparent 3px) 0 0/40px 40px;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 30px 30px}
+.rbar{display:flex;justify-content:space-between;margin-bottom:10px}
+.ib{width:44px;height:44px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}
+.ib.on{background:var(--man);color:#1A0E04}
+.ib.on .ic{fill:currentColor}
+.kind{font-weight:800;font-size:14px;opacity:.85}
+.rh h1{font-size:clamp(26px,8vw,34px);margin:6px 0 12px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:15px}
+.meta span{display:flex;gap:6px;align-items:center}
+.mixl{font-size:13px;font-weight:800;opacity:.8;margin:18px 0 8px}
+.mix{display:flex;gap:8px;flex-wrap:wrap}
+.mt{position:relative;width:58px;height:58px;border-radius:18px;background:#ffffff1a;display:grid;place-items:center}
+.mt svg{width:42px;height:42px}
+.mt .x{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--pine);display:grid;place-items:center}
+.mt .x .ic{width:14px;height:14px;stroke-width:3}
+.mt.add{border:2px dashed #ffffff66;background:none;color:#fff}
+.ghost{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#fff;color:var(--pine);font-weight:800;border-radius:999px;padding:12px 20px;min-height:48px}
+.rb{padding:18px 18px 8px}
+.alert{display:flex;gap:12px;background:var(--cranbg);border-radius:20px;padding:14px 16px;margin-bottom:16px}
+.alert .ic{color:var(--cran);width:24px;height:24px}
+.alert b{color:var(--cran)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tools span{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
+.rb h2{font-size:18px;margin:22px 0 12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.st{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px}
+.sh{display:flex;gap:12px;align-items:flex-start}
+.sh .lead{flex:none;width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-family:var(--h);font-weight:700;color:var(--man2)}
+.sh .lead svg{width:34px;height:34px}
+.sh b{display:block;font-size:16px}
+.sh p{font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0 56px}
+.tags span{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800}
+.tags .ic{width:15px;height:15px}
+.tm{background:var(--soft);color:var(--man2)}
+.ad{background:var(--ink);color:var(--bg)}
+.ht{background:var(--cranbg);color:var(--cran)}
+.ag{border:1.5px solid var(--cran);color:var(--cran)}
+.rd{display:flex;gap:8px;margin:10px 0 0 56px;font-size:15px;color:var(--ok)}
+.rd .ic{margin-top:2px;stroke-width:3}
+.eat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px}
+.eat b{display:block;font-family:var(--h);font-size:14px;font-weight:500;color:var(--mute)}
+.say{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:22px;padding:16px;margin-top:12px}
+.say p{font-weight:700}
+.cta{position:sticky;bottom:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);text-align:center}
+.cta .brew{width:100%}
+.done{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ok);min-height:56px}
+</style>
+
+<style>
+.addw{position:fixed;inset:0;z-index:30;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.addp{background:var(--bg);width:100%;max-width:440px;border-radius:28px 28px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:78dvh;overflow-y:auto;animation:sl .25s ease-out}
+.addp header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.addp h2{font-size:18px}
+.addp .ib{background:var(--card);border:2px solid var(--line)}
+.onb{min-height:100dvh;background:var(--pine) radial-gradient(circle at 15% 20%,#ffffff1c 0 2px,transparent 3px) 0 0/40px 40px;color:#fff;padding:calc(28px + env(safe-area-inset-top)) 22px 30px;display:flex;flex-direction:column}
+.onb h1{font-size:clamp(32px,10vw,44px);margin:18px 0 12px}
+.onb h2{font-size:clamp(24px,7vw,30px);margin:18px 0 10px}
+.onb p.l{font-size:17px;opacity:.9}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:6px;border-radius:6px;background:#ffffff40}
+.dots i.on{background:var(--man)}
+.opts{display:grid;gap:10px;margin:22px 0}
+.opt{text-align:left;background:#ffffff14;border:2px solid #ffffff2a;border-radius:22px;padding:16px 18px;color:#fff;min-height:64px}
+.opt b{display:block;font-family:var(--h);font-size:17px;font-weight:700}
+.opt span{font-size:15px;opacity:.85}
+.opt.on{background:#fff;color:var(--pine);border-color:#fff}
+.note{background:#fff;color:#16241E;border-radius:22px;padding:16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}
+.note p{font-size:15px;font-weight:700}
+.go{margin-top:auto}
+.go .brew{width:100%}
+.algs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.alg{border:2px solid #ffffff55;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px;color:#fff}
+.alg.on{background:var(--man);border-color:var(--man);color:#1A0E04}
+.pcard .alg,.addp .alg{border-color:var(--line);color:var(--ink)}
+.pcard .alg.on,.addp .alg.on{color:#1A0E04;border-color:var(--man)}
+.tile.new{border-style:dashed;justify-content:center}
+.tile.new .plus{width:54px;height:54px;border-radius:50%;background:var(--soft);color:var(--man2);display:grid;place-items:center}
+.nfp{display:flex;gap:12px;align-items:flex-end}
+.mt.big{width:64px;height:64px;background:var(--soft);flex:none}.mt.big svg{width:48px;height:48px}
+.fl2{flex:1;display:grid;gap:4px;font-weight:800;font-size:14px}
+.fl2 input{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);color:var(--ink);min-height:48px;width:100%}
+.fl2 input:focus{outline:3px solid var(--man);outline-offset:1px}
+.fh{font-size:15px;margin:20px 0 4px}
+.fs{font-size:14px;color:var(--mute);margin-bottom:8px}
+.opts2{display:grid;gap:8px}
+.o2{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 14px;min-height:52px}
+.o2 b{display:block;font-size:15px}.o2 span{font-size:13px;color:var(--mute)}
+.o2.on{border-color:var(--man);background:var(--soft)}
+.seg5{display:flex;flex-wrap:wrap;gap:6px}
+.seg5 button{border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;min-height:44px}
+.seg5 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sws{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.algs2{display:flex;flex-wrap:wrap;gap:8px}
+.err{color:var(--cran);font-weight:800;min-height:24px;margin:14px 0 6px}
+.wide{width:100%}
+.my{display:flex;align-items:center;gap:10px;padding:6px 0}
+.mt.sm{width:44px;height:44px;background:var(--soft);border-radius:14px;flex:none}.mt.sm svg{width:32px;height:32px}
+.my .tx{flex:1}.my b{display:block}.my .tx span{font-size:13px;color:var(--mute)}
+.think{display:grid;justify-items:center;gap:12px;padding:26px 0;text-align:center;font-weight:800}
+.dots3{display:flex;gap:6px}.dots3 i{width:10px;height:10px;border-radius:50%;background:var(--man);animation:pulse 1s infinite}.dots3 i:nth-child(2){animation-delay:.2s}.dots3 i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
+.res{display:flex;gap:14px;align-items:center}.res b{display:block;font-family:var(--h);font-size:20px;line-height:1.15}.res span{color:var(--mute);font-weight:700;font-size:14px}
+.kv{display:grid;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:12px}
+.kv b{display:block;font-size:13px;color:var(--mute);font-weight:800}
+.tm2{display:inline-block;background:var(--soft);color:var(--man2);border-radius:999px;padding:1px 8px;font-size:13px;font-weight:800}
+.alw{display:inline-flex;gap:6px;align-items:center;color:var(--cran);font-weight:800}.alw .ic{width:17px;height:17px}
+.src{margin-top:10px}
+.ghost2{width:100%;margin-top:10px;min-height:48px;font-weight:800;color:var(--mute);border-radius:999px}
+.brew .chef{margin:-4px 0}
+.adv{background:var(--soft);border-radius:22px;padding:14px;margin-bottom:16px;display:grid;gap:8px}
+.advh{display:flex;gap:12px;align-items:flex-start}.advh b{display:block;font-family:var(--h);font-size:15px;margin-bottom:2px}.advh p{font-size:15px}
+.advb{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px 12px 8px 8px;text-align:left;min-height:56px}
+.advb .tx{flex:1;font-size:14px;color:var(--mute)}.advb b{display:block;color:var(--ink);font-size:15px}.advb>.ic{color:var(--cran)}
+.okm{display:flex;gap:8px;align-items:center;color:var(--ok);font-weight:800;margin-bottom:12px}
+.del{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+</style>
+
+<style>
+.ph{padding:calc(20px + env(safe-area-inset-top)) 18px 0}
+.ph h1{font-size:clamp(26px,8vw,32px)}
+.ph p{color:var(--mute);margin-top:6px}
+.empty{text-align:center;padding:40px 24px;display:grid;justify-items:center;gap:14px}
+.empty p{color:var(--mute);max-width:300px}
+.cl{display:grid;gap:10px;padding:18px}
+.cc{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px}
+.cc .stk{flex:none;display:flex}
+.cc .stk svg{width:38px;height:38px;margin-right:-14px;background:var(--soft);border-radius:50%;padding:4px;border:2px solid var(--card)}
+.cc .tx{flex:1;text-align:left;padding-left:14px}
+.cc .tx b{display:block;font-family:var(--h);font-size:15px;line-height:1.2}
+.cc .tx span{color:var(--mute);font-size:14px;font-weight:700}
+.cc .del{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.lvc{margin:18px;background:var(--pine);color:#fff;border-radius:26px;padding:20px;display:flex;gap:16px;align-items:center}
+.lvc .big{flex:none;width:68px;height:68px;border-radius:50%;background:var(--man);color:#1A0E04;display:grid;place-items:center;font-family:var(--h);font-size:28px;font-weight:700}
+.lvc h2{font-size:19px}
+.lvc .bar{margin:10px 0 6px;height:10px}
+.lvc p{font-size:14px;opacity:.85}
+.chl{display:grid;gap:10px;padding:0 18px 18px}
+.ch{display:flex;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px}
+.ch .ico{flex:none;width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--man2);display:grid;place-items:center}
+.ch.dn .ico{background:var(--ok);color:var(--bg)}
+.ch.lk{opacity:.6}
+.ch.lk .ico{background:var(--line);color:var(--mute)}
+.ch .tx{flex:1}
+.ch b{display:block;font-size:16px}
+.ch p{font-size:14px;color:var(--mute)}
+.ch .bar{background:var(--line);margin-top:8px}
+.ch .xp{flex:none;font-weight:800;font-size:13px;color:var(--man2)}
+.pc{display:grid;gap:12px;padding:18px}
+.pcard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px}
+.pcard h3{font-size:15px;margin-bottom:10px}
+.pcard p{font-size:15px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{border:2px solid var(--line);border-radius:14px;padding:10px 4px;font-weight:800;font-size:14px;min-height:48px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.small{font-size:13px!important}
+.reset{border:2px solid var(--cran);color:var(--cran);border-radius:999px;padding:12px 18px;font-weight:800;min-height:48px;width:100%}
+</style>
+
+<div class="app" id="app"></div>
+<nav class="nav" id="nav" aria-label="Розділи"></nav>
+<div class="sheet" id="sheet" role="dialog" aria-label="Рецепт" hidden></div>
+<div class="addw" id="add" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const IC={
+pot:'<path d="M4 10h16v3a8 8 0 0 1-16 0z"/><path d="M2 10h20"/><path d="M8 6c0-1 1-2 1-3M12 6c0-1 1-2 1-3M16 6c0-1 1-2 1-3"/>',
+book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+cup:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"/>',
+me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+mark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+mix:'<path d="M3 6h4l10 12h4M3 18h4l3-3.5M14 9.5 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+warn:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
+check:'<path d="M5 12l4 4 10-10"/>',
+fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 3 3 3s1-4 1-8z"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+const AL={m:'молоко',e:'яйця',g:'глютен',f:'риба',n:'горіхи'};
+const AGES={
+ y:{n:'6–9 років',d:'Готую разом з дорослим',tools:['Миска','Ложка','Пластиковий ножик','Формочки','Дорослий поруч']},
+ m:{n:'10–13 років',d:'Тостер, тертка, прості нарізки',tools:['Миска','Тертка','Ніж для масла','Тостер','Плита — тільки з дорослим']},
+ o:{n:'14–18 років',d:'Плита, духовка, ніж — сам',tools:['Ніж і дошка','Плита','Духовка','Сковорода','Тертка']}
+};
+const GOALS={
+ light:{n:'Легкість на святах',d:'Смачно, але без важкості після застілля'},
+ form:{n:'Бути у формі',d:'Енергія для спорту й активних канікул'},
+ lose:{n:'Хочу схуднути',d:'Легкі страви й звички — без дієт і цифр'}
+};
+const CATS=[['all','Усе'],['fruit','Фрукти'],['veg','Овочі'],['prot','Білок'],['base','Основа'],['treat','Смаколики']];
+const P=(a,t,r,o)=>Object.assign({a,t,r},o||{});
+
+const ING=[
+{id:'mandarin',n:'Мандарин',c:'fruit',col:'#FF8A1F',sh:'round',adj:'Мандаринов',w:'з мандаринами',al:[],s:{all:P('Почисти мандарин і розділи на дольки',2,'шкірки немає, кісточки вийняті')}},
+{id:'apple',n:'Яблуко',c:'fruit',col:'#E63946',sh:'round',adj:'Яблучн',w:'з яблуками',al:[],s:{y:P('Помий яблуко. Дорослий виріже серцевину й наріже часточками',3,'шматочки без серцевини й кісточок',{adult:1}),all:P('Помий яблуко, виріж серцевину й наріж часточками',3,'шматочки без серцевини й кісточок, м’якоть світла')}},
+{id:'banana',n:'Банан',c:'fruit',col:'#F7D046',col2:'#8A6D1B',sh:'long',adj:'Бананов',w:'з бананом',al:[],s:{y:P('Почисти банан і наріж кружальцями пластиковим ножиком',2,'кружальця рівні, без темних м’яких плям'),all:P('Почисти банан і наріж кружальцями',2,'кружальця рівні, без темних м’яких плям')}},
+{id:'pomegranate',n:'Гранат',c:'fruit',col:'#B5173A',sh:'cluster',adj:'Гранатов',w:'з гранатом',al:[],s:{y:P('Дорослий розрізає гранат, а ти ложкою вибиваєш зернятка в миску',5,'зерна окремо, без білих гірких плівок',{adult:1}),all:P('Розріж гранат навпіл і вибий зерна ложкою над мискою',5,'зерна окремо, без білих гірких плівок')}},
+{id:'cucumber',n:'Огірок',c:'veg',col:'#3E9B47',col2:'#2B6E31',sh:'long',adj:'Огірков',w:'з огірками',al:[],s:{y:P('Помий огірок і наріж кружальцями пластиковим ножиком',3,'огірок помитий, кружальця тонкі'),all:P('Помий огірок і наріж кружальцями',2,'огірок помитий, кружальця тонкі')}},
+{id:'cherry',n:'Помідори черрі',c:'veg',col:'#E5383B',sh:'cluster',adj:'Томатн',w:'з черрі',al:[],s:{y:P('Помий черрі. Дорослий розріже кожен навпіл — цілі малюкам ковтати небезпечно',2,'усі помідорчики розрізані навпіл, без хвостиків',{adult:1}),all:P('Помий черрі й розріж навпіл',2,'помідорчики помиті, без хвостиків')}},
+{id:'carrot',n:'Морква',c:'veg',col:'#F77F00',col2:'#4C9A2A',sh:'long',adj:'Морквян',w:'з морквою',al:[],s:{y:P('Помий моркву. Дорослий почистить і натре її на тертці',3,'тонка стружка, шкірки немає',{adult:1}),all:P('Почисти моркву й натри на тертці. Тримай за кінчик і не три до самого краю',4,'тонка стружка, пальці цілі')}},
+{id:'broccoli',n:'Броколі',c:'veg',col:'#2E7D32',col2:'#8BC34A',sh:'tree',adj:'Зелен',w:'з броколі',al:[],s:{y:P('Візьми броколі, яку дорослий уже зварив і остудив, і розбери на суцвіття',2,'броколі м’яка, яскраво-зелена, прохолодна'),m:P('Разом з дорослим розбери броколі на суцвіття й вари в окропі',5,'яскраво-зелена, виделка входить легко, але суцвіття не розвалюються',{adult:1,heat:1}),o:P('Розбери броколі на суцвіття й вари в окропі',5,'яскраво-зелена, виделка входить легко, але суцвіття не розвалюються',{heat:1})}},
+{id:'potato',n:'Картопля',c:'veg',col:'#C9A66B',col2:'#A8834A',sh:'egg',adj:'Картоплян',w:'з картоплею',al:[],ny:'Картопля (варена)',s:{y:P('Візьми картоплю, яку зварив дорослий, і наріж кубиками пластиковим ножиком',3,'картопля охолола, м’яка всередині'),m:P('Помий картоплю. Разом з дорослим вари її в шкірці після закипання',25,'ніж легко входить до самого центру; остуди, почисти й наріж',{adult:1,heat:1}),o:P('Помий картоплю й вари в шкірці після закипання',25,'ніж легко входить до самого центру; остуди, почисти й наріж',{heat:1})}},
+{id:'dill',n:'Кріп',c:'veg',col:'#5FA83A',sh:'leaf',adj:'Кропов',w:'з кропом',al:[],s:{y:P('Помий кріп, обсуши й порви руками на маленькі гілочки',2,'кріп чистий і сухий'),all:P('Помий кріп, обсуши й дрібно поріж',2,'кріп чистий, сухий, без грубих стебел')}},
+{id:'cheese',n:'Сир твердий',c:'prot',col:'#FFC93C',col2:'#E8A90E',sh:'block',adj:'Сирн',w:'з сиром',al:['m'],s:{y:P('Наріж сир кубиками пластиковим ножиком',3,'кубики приблизно однакові'),all:P('Наріж сир кубиками',3,'кубики приблизно однакові, сир без цвілі')}},
+{id:'egg',n:'Яйце',c:'prot',col:'#F1E4CF',sh:'egg',adj:'Яєчн',w:'з яйцем',al:['e'],ny:'Яйце (варене)',s:{y:P('Візьми яйце, яке дорослий зварив круто й остудив. Почисти шкаралупу',3,'жовток повністю твердий, без рідини'),m:P('Разом з дорослим вари яйце 10 хв після закипання, потім остуди в холодній воді',12,'жовток повністю твердий, без рідкої серединки',{adult:1,heat:1}),o:P('Вари яйце 10 хв після закипання, остуди в холодній воді й почисти',12,'жовток повністю твердий, без рідкої серединки',{heat:1})}},
+{id:'chicken',n:'Куряче філе',c:'prot',col:'#E9B98A',sh:'drum',adj:'Куряч',w:'з куркою',al:[],ny:'Курка (готова)',s:{y:P('Візьми курку, яку запік дорослий, і розбери руками на шматочки',3,'всередині біла, без рожевого, сік прозорий'),m:P('Разом з дорослим виклади філе на деко й запікай у духовці при 200 °C',25,'розріж найтовще місце: всередині біле, без рожевого, сік прозорий',{adult:1,heat:1,raw:1}),o:P('На окремій дошці наріж філе смужками й смаж на сковороді, перевертаючи',12,'кожен шматок білий наскрізь, без рожевого, сік прозорий',{heat:1,raw:1})}},
+{id:'salmon',n:'Лосось',c:'prot',col:'#FA8072',sh:'fish',adj:'Рибн',w:'з лососем',al:['f'],ny:'Риба (запечена)',s:{y:P('Візьми рибу, яку запік дорослий, і розбери виделкою, шукаючи кісточки',4,'м’якоть непрозора й шарується, кісточок немає'),m:P('Разом з дорослим запікай рибу в духовці при 180 °C',18,'м’якоть непрозора й легко розшаровується виделкою',{adult:1,heat:1,raw:1}),o:P('Виклади рибу на деко й запікай у духовці при 180 °C',18,'м’якоть непрозора й легко розшаровується виделкою; кісточки вибрані',{heat:1,raw:1})}},
+{id:'ham',n:'Шинка',c:'prot',col:'#F28B9B',col2:'#F7B8C2',sh:'block',adj:'Шинков',w:'з шинкою',al:[],s:{y:P('Порви шинку руками на смужки',2,'шинка з холодильника, без слизу й дивного запаху'),all:P('Наріж шинку смужками',2,'шинка з холодильника, без слизу й дивного запаху')}},
+{id:'yogurt',n:'Йогурт',c:'prot',col:'#FFFFFF',col2:'#9EC5E8',sh:'jar',adj:'Йогуртов',w:'з йогуртом',al:['m'],s:{all:P('Перевір дату на упаковці й перемішай йогурт',1,'термін не минув, запах свіжий')}},
+{id:'sourcream',n:'Сметана',c:'prot',col:'#FBF6EC',col2:'#E8C27A',sh:'jar',adj:'Сметанн',w:'зі сметаною',al:['m'],s:{all:P('Перевір дату на упаковці й перемішай сметану',1,'термін не минув, без кислого запаху')}},
+{id:'bread',n:'Хліб',c:'base',col:'#D9A066',col2:'#F2D3A2',sh:'bread',adj:'Хлібн',w:'з тостами',al:['g'],s:{y:P('Візьми скибку хліба й виріж формочкою зірку чи ялинку',2,'скибка свіжа, без цвілі'),all:P('Підсмаж скибку хліба в тостері',3,'золотиста й хрустка, не чорна',{heat:1})}},
+{id:'lavash',n:'Лаваш',c:'base',col:'#EAD7B0',col2:'#C9A66B',sh:'flat',adj:'Лавашев',w:'з лавашем',al:['g'],s:{all:P('Розгорни лаваш на чистій дошці',1,'лаваш м’який, не ламається на згинах')}},
+{id:'buckwheat',n:'Гречка',c:'base',col:'#8B5A2B',sh:'grain',adj:'Гречан',w:'з гречкою',al:[],ny:'Гречка (варена)',s:{y:P('Візьми гречку, яку зварив дорослий',1,'крупинки м’які, вода вбралась, гречка тепла, не гаряча'),m:P('Разом з дорослим промий гречку й вари під кришкою на малому вогні',20,'вода повністю вбралась, крупинки м’які',{adult:1,heat:1}),o:P('Промий гречку й вари під кришкою на малому вогні',20,'вода повністю вбралась, крупинки м’які',{heat:1})}},
+{id:'rice',n:'Рис',c:'base',col:'#EFE8DA',col2:'#C9BFAE',sh:'grain',adj:'Рисов',w:'з рисом',al:[],ny:'Рис (варений)',s:{y:P('Візьми рис, який зварив дорослий',1,'рис м’який, тепла, не гаряча температура'),m:P('Разом з дорослим промий рис і вари під кришкою на малому вогні',18,'вода вбралась, рисинки м’які всередині',{adult:1,heat:1}),o:P('Промий рис і вари під кришкою на малому вогні',18,'вода вбралась, рисинки м’які всередині',{heat:1})}},
+{id:'nuts',n:'Горіхи',c:'treat',col:'#A0522D',col2:'#6B3419',sh:'nut',adj:'Горіхов',w:'з горіхами',al:['n'],s:{y:P('Дорослий дрібно подрібнить горіхи. Цілі горіхи малюкам не можна — можна вдавитися',2,'тільки дрібна крихта, цілих горіхів немає',{adult:1}),all:P('Подрібни горіхи ножем на дошці',3,'шматочки дрібні, шкаралупи немає')}},
+{id:'honey',n:'Мед',c:'treat',col:'#F4A300',col2:'#B87900',sh:'jar',adj:'Медов',w:'з медом',al:[],s:{all:P('Набери трохи меду ложкою — він потрібен для смаку',1,'мед рідкий; якщо загус — постав баночку в теплу воду')}},
+{id:'chocolate',n:'Шоколад',c:'treat',col:'#5C3317',col2:'#3E210E',sh:'bar',adj:'Шоколадн',w:'з шоколадом',al:['m'],s:{y:P('Наламай шоколад на маленькі шматочки',2,'шматочки маленькі, не тануть у руках'),all:P('Натри шоколад на тертці стружкою',2,'стружка дрібна й не розтанула')}},
+{id:'orange',n:'Апельсин',c:'fruit',col:'#FF9F1C',sh:'round',adj:'Апельсинов',w:'з апельсином',al:[],s:{y:P('Дорослий надріже шкірку, а ти почисти апельсин і розділи на дольки',3,'шкірки немає, кісточки вийняті',{adult:1}),all:P('Почисти апельсин і розділи на дольки',3,'шкірки й білих плівок мало, кісточки вийняті')}},
+{id:'pear',n:'Груша',c:'fruit',col:'#C5D86D',sh:'round',adj:'Грушев',w:'з грушею',al:[],s:{y:P('Помий грушу. Дорослий виріже серцевину й наріже часточками',3,'шматочки без серцевини й кісточок',{adult:1}),all:P('Помий грушу, виріж серцевину й наріж часточками',3,'шматочки без серцевини, груша не тверда')}},
+{id:'kiwi',n:'Ківі',c:'fruit',col:'#8DB33A',col2:'#6B4E2A',sh:'round',adj:'Смарагдов',w:'з ківі',al:[],s:{y:P('Дорослий розріже ківі навпіл, а ти вибери м’якоть ложкою',3,'м’якоть без шкірки',{adult:1}),all:P('Почисти ківі й наріж кружальцями',2,'м’якоть яскраво-зелена, без жорсткої серединки')}},
+{id:'grapes',n:'Виноград',c:'fruit',col:'#7B2D8E',sh:'cluster',adj:'Виноградн',w:'з виноградом',al:[],s:{y:P('Помий виноград. Дорослий розріже кожну ягідку навпіл — цілими малюкам ковтати небезпечно',3,'усі ягоди розрізані навпіл',{adult:1}),all:P('Помий виноград і зніми ягоди з гілочки',2,'ягоди помиті, без м’яких і гнилих')}},
+{id:'pepper',n:'Солодкий перець',c:'veg',col:'#F4B400',col2:'#4C9A2A',sh:'egg',adj:'Перцев',w:'з перцем',al:[],s:{y:P('Помий перець. Дорослий виріже насіння й наріже смужками',3,'насіння й білих перетинок немає',{adult:1}),all:P('Помий перець, виріж серцевину з насінням і наріж смужками',3,'насіння й білих перетинок немає')}},
+{id:'corn',n:'Кукурудза (банка)',c:'veg',col:'#F6C945',col2:'#D9A520',sh:'grain',adj:'Кукурудзян',w:'з кукурудзою',al:[],s:{y:P('Дорослий відкриває банку — край кришки гострий. Ти зливаєш рідину через ситечко',2,'рідину злито, зерна цілі',{adult:1}),all:P('Відкрий банку й злий рідину через ситечко. Обережно: край кришки гострий',2,'рідину злито, зерна цілі')}},
+{id:'peas',n:'Горошок (банка)',c:'veg',col:'#6DB33F',sh:'cluster',adj:'Горохов',w:'з горошком',al:[],s:{y:P('Дорослий відкриває банку — край кришки гострий. Ти зливаєш рідину через ситечко',2,'рідину злито, горошинки цілі',{adult:1}),all:P('Відкрий банку й злий рідину через ситечко. Обережно: край кришки гострий',2,'рідину злито, горошинки цілі')}},
+{id:'mushroom',n:'Печериці',c:'veg',col:'#E2D3BC',col2:'#9C7C58',sh:'mush',adj:'Грибн',w:'з грибами',al:[],ny:'Печериці (готові)',s:{y:P('Візьми гриби, які дорослий уже обсмажив і остудив',1,'гриби м’які, рідина з них випарувалась'),m:P('Разом з дорослим помий, наріж і смаж гриби на сковороді',10,'гриби м’які й підрум’янені, рідина з них випарувалась',{adult:1,heat:1}),o:P('Помий, наріж і смаж гриби на сковороді, помішуючи',10,'гриби м’які й підрум’янені, рідина з них випарувалась',{heat:1})}},
+{id:'cottage',n:'Кисломолочний сир',c:'prot',col:'#FFFFFF',col2:'#D8CDB8',sh:'jar',adj:'Сирков',w:'з кисломолочним сиром',al:['m'],s:{all:P('Перевір дату на упаковці й розімни сир виделкою',2,'термін не минув, сир без кислого запаху')}},
+{id:'tuna',n:'Тунець (банка)',c:'prot',col:'#C97B63',sh:'fish',adj:'Тунцев',w:'з тунцем',al:['f'],s:{y:P('Дорослий відкриває банку — край кришки гострий. Ти розбираєш тунця виделкою',2,'рідину злито, шматочки дрібні',{adult:1}),all:P('Відкрий банку, злий рідину й розбери тунця виделкою. Обережно: край кришки гострий',2,'рідину злито, шматочки дрібні')}},
+{id:'pasta',n:'Макарони',c:'base',col:'#F2C14E',col2:'#D9A520',sh:'grain',adj:'Макаронн',w:'з макаронами',al:['g'],ny:'Макарони (варені)',s:{y:P('Візьми макарони, які зварив дорослий',1,'макарони м’які, теплі, а не гарячі'),m:P('Разом з дорослим вари макарони в підсоленому окропі, потім злий воду',10,'макарони м’які, але тримають форму; вода злита',{adult:1,heat:1}),o:P('Вари макарони в підсоленому окропі, потім злий воду',10,'макарони м’які, але тримають форму; вода злита',{heat:1})}},
+{id:'oats',n:'Вівсянка',c:'base',col:'#E3CDA4',col2:'#B89B6A',sh:'grain',adj:'Вівсян',w:'з вівсянкою',al:['g'],ny:'Вівсянка (готова)',s:{y:P('Візьми вівсянку, яку заварив дорослий',1,'пластівці м’які, тепла, а не гаряча'),m:P('Разом з дорослим залий пластівці окропом із чайника й накрий кришкою',6,'пластівці м’які, вода вбралась',{adult:1,heat:1}),o:P('Залий пластівці окропом і накрий кришкою',6,'пластівці м’які, вода вбралась',{heat:1})}},
+{id:'raisins',n:'Родзинки',c:'treat',col:'#6B3E26',sh:'cluster',adj:'Родзинков',w:'з родзинками',al:[],s:{all:P('Промий родзинки теплою водою й обсуши',3,'родзинки м’які й чисті')}},
+{id:'coconut',n:'Кокосова стружка',c:'treat',col:'#F5F0E8',col2:'#C8B9A0',sh:'grain',adj:'Кокосов',w:'з кокосом',al:[],s:{all:P('Насип стружку в маленьку мисочку',1,'стружка суха, без гіркого запаху')}}
+];
+const TYPES={
+ raw:{n:'Можна їсти сирим',d:'фрукти, овочі, ягоди'},
+ ready:{n:'Вже готовий',d:'сир, ковбаса, консерви, печиво'},
+ boil:{n:'Треба варити',d:'крупи, макарони, овочі для варіння'},
+ meat:{n:'Сире м’ясо чи птиця',d:'фарш, індичка, свинина'},
+ fish:{n:'Сира риба чи морепродукти',d:'філе риби, креветки'}
+};
+function mk(c){const q=`продукт «${c.n}»`,t=c.type,pp=c.prep;let st;
+ const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+ if(pp&&(t==='raw'||t==='ready'))st={y:P(`Разом з дорослим: ${lc(pp.a)}`,pp.t,pp.r,{adult:1}),all:P(pp.a,pp.t,pp.r)};
+ else if(pp&&t==='boil')st={y:P(`Візьми ${q}, приготований дорослим, і остуди`,2,'усередині м’яко, тепле, а не гаряче'),m:P(`Разом з дорослим: ${lc(pp.a)}`,pp.t,pp.r,{adult:1,heat:1}),o:P(pp.a,pp.t,pp.r,{heat:1})};
+ else if(t==='raw')st={y:P(`Помий ${q}. Якщо його треба різати — дорослий наріже маленькими шматочками`,3,'продукт помитий, без плям, гнилі й кісточок',{adult:1}),all:P(`Помий ${q}, почисти, якщо треба, і наріж невеликими шматочками`,3,'продукт помитий, без плям, гнилі й кісточок')};
+ else if(t==='ready')st={y:P(`Перевір дату на упаковці разом з дорослим і наріж ${q} пластиковим ножиком`,2,'термін не минув, вигляд і запах свіжі'),all:P(`Перевір дату на упаковці й наріж ${q} невеликими шматочками`,2,'термін не минув, вигляд і запах свіжі')};
+ else if(t==='boil')st={y:P(`Візьми ${q}, приготований дорослим, і остуди`,2,'усередині м’яко, тепле, а не гаряче'),m:P(`Разом з дорослим вари ${q} за інструкцією на упаковці`,15,'виделка легко входить, усередині м’яко, нічого не хрумтить',{adult:1,heat:1}),o:P(`Вари ${q} за інструкцією на упаковці`,15,'виделка легко входить, усередині м’яко, нічого не хрумтить',{heat:1})};
+ else if(t==='meat')st={y:P(`Візьми ${q}, приготований дорослим, і розбери на шматочки`,3,'всередині без рожевого, сік прозорий'),m:P(`Разом з дорослим запікай ${q} шматками в духовці при 200 °C`,30,'розріж найтовщий шматок: без рожевого, сік прозорий',{adult:1,heat:1,raw:1}),o:P(`На окремій дошці наріж ${q} невеликими шматками й смаж на сковороді, перевертаючи`,15,'кожен шматок без рожевого всередині, сік прозорий; фарш однаково сірий наскрізь',{heat:1,raw:1})};
+ else st={y:P(`Візьми ${q}, приготований дорослим, і перевір виделкою, чи немає кісточок`,4,'м’якоть непрозора, кісточок немає'),m:P(`Разом з дорослим запікай ${q} у духовці при 180 °C`,20,'м’якоть непрозора й легко шарується; креветки рожеві й закручені',{adult:1,heat:1,raw:1}),o:P(`Виклади ${q} на деко й запікай у духовці при 180 °C`,20,'м’якоть непрозора й легко шарується; креветки рожеві й закручені',{heat:1,raw:1})};
+ return{id:c.id,n:c.n,c:c.c,col:c.col,sh:'custom',w:`і «${c.n}»`,al:c.al||[],ny:['boil','meat','fish'].includes(t)?`${c.n} (від дорослого)`:null,s:st,custom:1,type:t}}
+const GUESS={m:/сир|молок|вершк|кефір|йогурт|творог|сметан|морозив|масло вершк|згущ|ряжан/i,e:/яйц|майонез|меренг/i,g:/хліб|борошн|макарон|печив|лаваш|вівс|пшен|булк|тіст|крекер|батон|пряник|вафл|сухар/i,f:/риб|лосос|тун|оселед|скумбр|кревет|кальмар|мідії|ікр|форел|хек/i,n:/горіх|арахіс|мигдал|фундук|кешью|фісташ|нутел|пекан/i};
+const guess=n=>Object.keys(GUESS).filter(k=>GUESS[k].test(n));
+const cleanT=v=>String(v==null?'':v).replace(/'/g,'’').replace(/[<>&"`\\]/g,'').replace(/\s+/g,' ').trim();
+const clean=v=>String(v).replace(/'/g,'’').replace(/[<>&"`\\]/g,'').replace(/\s+/g,' ').slice(0,24);
+const CN=Object.fromEntries(CATS);
+/* Запасний словник: працює, коли ШІ недоступний */
+const DICT=[
+[/авокад/i,'veg','raw',[],'#5E8C31'],[/манго|ананас|персик|абрикос|нектарин|хурм|папай|помело|грейпфрут|лайм|лимон|диня|кавун|інжир|маракуй/i,'fruit','raw',[],'#F4A300'],
+[/полуниц|малин|чорниц|лохин|вишн|черешн|смородин|ожин|журавлин|слив/i,'fruit','raw',[],'#C2185B'],
+[/капуст|редис|салат|шпинат|селер|цибул|часник|руккол|пекінськ/i,'veg','raw',[],'#4C9A2A'],
+[/кабач|баклаж|гарбуз|буряк|квасол|нут|сочевиц|спарж|цвітна/i,'veg','boil',[],'#8E5A9E'],
+[/булгур|кус-кус|кускус|кіноа|пшон|перлов|манк|ячн/i,'base','boil',['g'],'#D9B26F'],
+[/свин|ялович|телят|індич|качк|фарш|кролик|баранин|м’яс|м'яс|котлет|стейк/i,'prot','meat',[],'#C97B63'],
+[/кревет|кальмар|мідії|форел|скумбр|хек|тріск|минтай|короп|дорадо|сибас/i,'prot','fish',['f'],'#FA8072'],
+[/ковбас|сосиск|сардельк|бекон/i,'prot','ready',[],'#E07A8B'],[/хумус|тофу/i,'prot','ready',[],'#E2C98F'],
+[/печив|крекер|пряник|вафл|зефір|мармелад|цукерк|халв|курага|чорнослив|фінік|сухофрукт/i,'treat','ready',[],'#B5651D'],
+[/сир|бринз|моцарел|фет/i,'prot','ready',['m'],'#FFD54F'],[/кефір|ряжан|молок|вершк/i,'prot','ready',['m'],'#F5F5F5']
+];
+function local(n){const d=DICT.find(([re])=>re.test(n));if(!d)return null;return{n:n.charAt(0).toUpperCase()+n.slice(1),c:d[1],type:d[2],al:[...new Set([...d[3],...guess(n)])],col:d[4],prep:null,note:''}}
+function norm(v,n){if(!v||typeof v!=='object')return null;if(v.food===false)return{food:false};if(v.kids===false)return{kids:false};
+ if(!TYPES[v.type])return null;const c=CN[v.c]&&v.c!=='all'?v.c:'veg';
+ const al=[...new Set([...(Array.isArray(v.al)?v.al.filter(k=>AL[k]):[]),...guess(n)])];
+ const col=/^#[0-9a-f]{6}$/i.test(v.col||'')?v.col:SW[0];let prep=null;
+ if(v.prep&&typeof v.prep==='object'){const a=cleanT(v.prep.a).slice(0,170),r=cleanT(v.prep.r).slice(0,150),t=Math.round(+v.prep.t);if(a.length>5&&r.length>3&&t>=1&&t<=90)prep={a,t,r}}
+ if(v.type==='meat'||v.type==='fish')prep=null;
+ const nn=clean(cleanT(v.name||n)).trim()||n;return{n:nn.charAt(0).toUpperCase()+nn.slice(1),c:v.type==='meat'||v.type==='fish'?'prot':c,type:v.type,al,col,prep,note:cleanT(v.note).slice(0,160)}}
+const ASK=n=>`Ти — модуль дитячого кулінарного застосунку для дітей 6–18 років. Дитина ввела назву продукту, який є в неї вдома: "${n}".
+Поверни ТІЛЬКИ JSON без пояснень:
+{"food": true|false — це їстівний продукт?,
+"kids": true|false — чи можна його в дитячі страви (false: алкоголь, енергетики, кава, БАДи, ліки, гриби з лісу, сирі продукти, які небезпечні навіть після звичайної обробки),
+"name": "нормалізована назва українською, з великої літери, до 24 символів",
+"c": "fruit"|"veg"|"prot"|"base"|"treat" (prot — м’ясо, риба, яйця, молочне, бобові готові; base — крупи, хліб, макарони; treat — солодощі, горіхи, сухофрукти),
+"type": "raw"|"ready"|"boil"|"meat"|"fish" (raw — можна їсти сирим після миття/чистки; ready — готовий до їжі з упаковки; boil — обов’язково треба варити чи запікати, і це не м’ясо й не риба; meat — сире м’ясо чи птиця; fish — сира риба чи морепродукти). Якщо продукт можна їсти і сирим, і приготованим — обирай raw,
+"al": масив з "m" (молоко), "e" (яйця), "g" (глютен), "f" (риба, морепродукти), "n" (горіхи, арахіс) — усі, що можуть бути в продукті,
+"col": "#rrggbb" — характерний колір продукту,
+"prep": {"a": "одне речення для підлітка на «ти», наказовий спосіб: як підготувати (для raw/ready) або як приготувати з часом чи температурою (для boil)", "t": хвилини цілим числом, "r": "ознака, що готово, з малої літери, без крапки"},
+"note": "одне коротке речення для дитини: що це за продукт і як його зазвичай їдять, наприклад, чи можна сирим або запеченим"}
+Жодних калорій, ваги, дієт і порад про схуднення.`;
+let IM={};
+const allIng=()=>ING.concat((s.custom||[]).map(mk));
+const rebuild=()=>{IM=Object.fromEntries(allIng().map(i=>[i.id,i]))};
+
+function shape(i){const c=i.col,d=i.col2||'rgba(0,0,0,.2)';let b='';
+switch(i.sh){
+case'round':b=`<circle cx="50" cy="56" r="34" fill="${c}"/><path d="M50 24q3-10 12-12" stroke="#5A3A1E" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="15" rx="9" ry="5" fill="#4C9A2A" transform="rotate(-20 66 15)"/>`;break;
+case'long':b=`<g transform="rotate(-28 50 50)"><rect x="10" y="34" width="80" height="32" rx="16" fill="${c}"/><rect x="76" y="40" width="14" height="20" rx="7" fill="${d}"/></g>`;break;
+case'block':b=`<rect x="14" y="26" width="72" height="52" rx="10" fill="${c}"/><circle cx="33" cy="45" r="6" fill="${d}"/><circle cx="60" cy="60" r="8" fill="${d}"/><circle cx="68" cy="38" r="4" fill="${d}"/>`;break;
+case'egg':b=`<ellipse cx="50" cy="54" rx="30" ry="38" fill="${c}" stroke="${d}" stroke-width="2"/>`;break;
+case'cluster':b=[[36,40],[62,38],[50,60],[30,64],[70,62],[50,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="${c}"/>`).join('')+`<path d="M48 14l4 10 6-8" stroke="#4C9A2A" stroke-width="4" fill="none" stroke-linecap="round"/>`;break;
+case'tree':b=`<rect x="43" y="50" width="14" height="38" rx="6" fill="${d}"/><circle cx="32" cy="46" r="18" fill="${c}"/><circle cx="68" cy="46" r="18" fill="${c}"/><circle cx="50" cy="30" r="20" fill="${c}"/>`;break;
+case'drum':b=`<rect x="54" y="60" width="36" height="11" rx="5.5" fill="#F3E9DA" transform="rotate(35 54 60)"/><circle cx="84" cy="88" r="7" fill="#F3E9DA"/><ellipse cx="42" cy="44" rx="30" ry="26" fill="${c}"/>`;break;
+case'fish':b=`<path d="M10 50q26-30 60-8l20-14v44l-20-14q-34 22-60-8z" fill="${c}"/><circle cx="28" cy="46" r="4" fill="#1B1B1B"/><path d="M44 36q6 14 0 28" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none"/>`;break;
+case'bread':b=`<path d="M16 46q0-28 34-28t34 28v34q0 6-6 6H22q-6 0-6-6z" fill="${c}"/><path d="M27 48q0-17 23-17t23 17v28H27z" fill="${d}"/>`;break;
+case'flat':b=`<ellipse cx="50" cy="54" rx="42" ry="32" fill="${c}"/><circle cx="34" cy="46" r="3" fill="${d}"/><circle cx="62" cy="62" r="3.5" fill="${d}"/><circle cx="58" cy="40" r="2.5" fill="${d}"/><circle cx="40" cy="66" r="2.5" fill="${d}"/>`;break;
+case'grain':b=`<ellipse cx="50" cy="70" rx="38" ry="18" fill="${d}"/>`+[[30,62],[42,56],[56,58],[68,64],[36,72],[50,70],[62,74],[46,46],[58,48]].map(([x,y],k)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="4.5" fill="${c}" stroke="${d}" stroke-width="1" transform="rotate(${k*37} ${x} ${y})"/>`).join('');break;
+case'jar':b=`<rect x="24" y="30" width="52" height="58" rx="12" fill="${c}" stroke="${d}" stroke-width="3"/><rect x="19" y="18" width="62" height="15" rx="5" fill="${d}"/>`;break;
+case'nut':b=`<ellipse cx="50" cy="52" rx="28" ry="34" fill="${c}"/><path d="M50 20v64M36 34q8 18 0 36M64 34q-8 18 0 36" stroke="${d}" stroke-width="3" fill="none"/>`;break;
+case'bar':b=`<rect x="20" y="20" width="60" height="62" rx="6" fill="${c}"/><path d="M40 20v62M60 20v62M20 41h60M20 61h60" stroke="${d}" stroke-width="3"/>`;break;
+case'mush':b=`<rect x="38" y="48" width="24" height="36" rx="9" fill="${d}"/><path d="M12 54q0-34 38-34t38 34z" fill="${c}" stroke="${d}" stroke-width="2"/>`;break;
+case'custom':b=`<circle cx="50" cy="52" r="38" fill="${c}"/><text x="50" y="67" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="40" font-weight="700" fill="#fff">${(i.n||'?').charAt(0).toUpperCase()}</text>`;break;
+case'leaf':b=`<path d="M50 90V20M50 40l-20-16M50 40l20-16M50 58l-24-14M50 58l24-14M50 74l-18-10M50 74l18-10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;break;
+}
+return b+(i.sh==='leaf'?'':`<ellipse cx="36" cy="42" rx="8" ry="5" fill="#fff" opacity=".3"/>`)}
+const tok=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${shape(i)}</svg>`;
+const chef=z=>`<svg class="chef" width="${z}" height="${z}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="62" r="30" fill="#FFD3A8"/><path d="M24 42c-11 0-13-17 0-19 0-13 19-15 23-6 6-11 25-7 23 6 13 2 11 19 0 19z" fill="#fff" stroke="#DCD2C0" stroke-width="2"/><rect x="26" y="36" width="48" height="10" rx="3" fill="#fff" stroke="#DCD2C0" stroke-width="2"/><circle cx="40" cy="60" r="3.6" fill="#1D2A24"/><circle cx="60" cy="60" r="3.6" fill="#1D2A24"/><path d="M38 72q12 8 24 0" stroke="#1D2A24" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="31" cy="68" r="5" fill="#FF8A7A" opacity=".55"/><circle cx="69" cy="68" r="5" fill="#FF8A7A" opacity=".55"/><path d="M74 78l14 14" stroke="#B0B8B4" stroke-width="5" stroke-linecap="round"/><ellipse cx="90" cy="94" rx="7" ry="5" fill="#B0B8B4"/></svg>`;
+
+const NOUNS=[['дракон','m'],['сніговик','m'],['вулкан','m'],['їжак','m'],['олень','m'],['метеорит','m'],['пінгвін','m'],['феєрверк','m'],['айсберг','m'],['мамонт','m'],['робот','m'],['дирижабль','m'],['гном','m'],['кракен','m'],['лис','m'],['водоспад','m'],['маяк','m'],['телепорт','m'],['ведмідь','m'],['єнот','m'],['бобер','m'],['вікінг','m'],['замок','m'],['ураган','m'],
+['комета','f'],['ракета','f'],['хуртовина','f'],['зірка','f'],['бурулька','f'],['фортеця','f'],['ялинка','f'],['сова','f'],['лавина','f'],['галактика','f'],['планета','f'],['хлопавка','f'],['гірлянда','f'],['легенда','f'],['загадка','f'],['субмарина','f'],['веселка','f'],['піраміда','f'],['черепаха','f'],['лабораторія','f'],
+['диво','n'],['сяйво','n'],['торнадо','n'],['іглу','n'],['НЛО','n'],['королівство','n'],['чудовисько','n'],['цунамі','n']];
+const FEST=['з Північного полюса','від Святого Миколая','о пів на північ','під бій годинника','на орбіті','у снігових чоботях','з секретом','для всієї зграї','з полярної станції','на санчатах','у новорічній піжамі','з іскорками','від Шефа Ложки','з-під ялинки','у сніговій кулі','з чарівного казана','для сміливців','на ковзанах'];
+const END={m:'ий',f:'а',n:'е'};
+const Cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function makeName(x,r,avoid){const pool=NOUNS.filter(q=>!avoid.includes(q[0]));const[nn,g]=pk(r,pool.length?pool:NOUNS);
+ const pr=x.filter(i=>i.c==='prot'&&i.sh!=='jar');const main=pr.length&&r()<.3?pk(r,pr):pk(r,x);
+ const oth=x.filter(i=>i!==main),sec=pk(r,oth),rest=oth.filter(i=>i!==sec),thr=rest.length?pk(r,rest):null;
+ const f=pk(r,FEST),n2=pk(r,NOUNS.filter(q=>q[0]!==nn))[0],bare=i=>i.w.replace(/^(зі?|і) /,'');
+ const A=main.custom?null:main.adj+END[g],P=[];
+ if(A){P.push(`${A} ${nn} ${sec.w}`,`${A} ${nn} ${f}`,`${A} ${nn}-${n2}`,`Операція «${A} ${nn}»`);if(thr&&!thr.custom&&!sec.custom)P.push(`${A} ${nn} ${sec.w} і ${bare(thr)}`)}
+ else P.push(`${Cap(nn)} «${main.n}» ${sec.w}`,`${Cap(nn)} «${main.n}» ${f}`,`Операція «${Cap(nn)} ${main.n}»`);
+ if(!sec.custom)P.push(`${Cap(nn)} ${sec.w} ${f}`);
+ return{name:pk(r,P),noun:nn}}
+const TIPS=[
+'Голод — це сигнал, а не ворог. Його варто чути, а не терпіти.',
+'Регулярна їжа — це енергія на весь день: на уроки, ігри й тренування.',
+'Немає «поганої» їжі. Є їжа на щодень і їжа на свято — і обидві нормальні.',
+'Свято — про людей, а не лише про стіл. Смакуй без докорів.',
+'Їж повільно: ситість приходить не одразу, їй потрібно трохи часу.',
+'Пропускати їжу, щоб «заслужити» десерт, — погана угода для тіла.',
+'Тіла бувають різні. Порівнювати своє з чужим — як порівнювати рецепти: сенсу мало.',
+'Якщо думки про їжу чи вагу заважають жити — розкажи дорослому, якому довіряєш.'
+];
+const EAT={
+light:{when:'Як частина святкової вечері чи обіду — за столом, а не на ходу.',how:'Не поспішай: ситість приходить не одразу. Зупинись, коли стало приємно ситно, а не «аж важко».'},
+form:{when:'Добре зайде після тренування, прогулянки чи катання на ковзанах.',how:'Курка, риба, яйця, сир і йогурт допомагають м’язам відновлюватись. Не забудь про воду.'},
+lose:{when:'Як звичайна частина сніданку, обіду чи вечері — не замість неї.',how:'Пропускати їжу — не спосіб схуднути: потім їсти хочеться ще більше. Твоє тіло росте, тому звички важливіші за обмеження. Про вагу варто поговорити з батьками або лікарем.'}
+};
+const LV=[[0,'Кухарчук'],[40,'Помічник Шефа'],[110,'Чарівник казана'],[220,'Майстер свята'],[400,'Легенда кухні']];
+const CH=[
+{id:'first',n:'Перший дракон',d:'Звари першу страву в казані',g:1,p:()=>s.brews,xp:10,l:0},
+{id:'three',n:'Мінімаліст',d:'Звари страву рівно з 3 продуктів',g:1,p:()=>+!!s.f.min3,xp:10,l:0},
+{id:'coll',n:'Колекціонер',d:'Збережи 3 страви в колекцію',g:3,p:()=>s.saved.length,xp:15,l:0},
+{id:'remix',n:'Ремікс-майстер',d:'Зроби 3 ремікси однієї страви',g:3,p:()=>s.bestRemix,xp:20,l:1},
+{id:'veg',n:'Овочевий герой',d:'Звари страву, де є 2 овочі',g:1,p:()=>+!!s.f.veg2,xp:15,l:1},
+{id:'rainbow',n:'Веселка',d:'Продукти з 4 різних груп в одній страві',g:1,p:()=>+!!s.f.rainbow,xp:25,l:2},
+{id:'family',n:'Для всієї родини',d:'Приготуй по-справжньому 3 страви',g:3,p:()=>s.cooked,xp:40,l:2},
+{id:'book',n:'Книга рецептів',d:'Збережи 10 страв у колекцію',g:10,p:()=>s.saved.length,xp:50,l:3}
+];
+
+const KEY='kazan.v1';
+const fresh=()=>({onb:false,age:null,goal:null,allergy:[],xp:0,brews:0,cooked:0,saved:[],done:[],f:{},bestRemix:0,sel:[],custom:[],recentN:[]});
+let s=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)s=Object.assign(fresh(),v)}catch(e){}
+rebuild();
+s.sel=s.sel.filter(id=>IM[id]);s.saved=s.saved.filter(v=>v.sel.every(id=>IM[id]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let tab='home',cat='all',step=0,cur=null,resetArm=false;
+
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pk=(r,a)=>a[Math.floor(r()*a.length)];
+const newSeed=()=>Math.floor(Math.random()*1e9);
+const nm=(i,a=s.age)=>a==='y'&&i.ny?i.ny:i.n;
+const ins=i=>i.w.replace(/^зі? /,'');
+const st=(i,a)=>i.s[a]||i.s.all||i.s.o;
+const avail=i=>!(s.age==='y'&&i.al.some(x=>s.allergy.includes(x)));
+const lvl=x=>{let k=0;LV.forEach((l,j)=>{if(x>=l[0])k=j});return k};
+
+const solid=x=>x.filter(i=>i.sh!=='jar');
+const jar=x=>x.find(i=>i.sh==='jar');
+const TPL=[
+{n:'Снігова ялинка',need:x=>solid(x).length>=2,steps:(x,a)=>{const j=jar(x),o=[P('Виклади шматочки на велику тарілку у формі ялинки: знизу ширше, вгорі вузько',5,'видно ялинку з верхівкою'),P('Зроби зірку на верхівці з найяскравішого шматочка',1,'зірка тримається на місці')];if(j)o.push(P(`Прикрась ялинку ${ins(j)}, ніби снігом`,2,'«сніг» лежить зверху і не розтікся по тарілці'));return o}},
+{n:'Святкові шпажки',need:x=>solid(x).length>=2&&!x.some(i=>i.sh==='grain'),steps:(x,a)=>{const j=jar(x),o=[a==='y'?P('Разом з дорослим наніжи шматочки по черзі на палички для канапок. Гострий кінець — від себе',6,'шматочки тримаються, нічого не сповзає',{adult:1}):P('Наніжи шматочки на шпажки, чергуючи кольори',6,'шматочки тримаються, нічого не сповзає')];if(j)o.push(P(`Виклади ${j.n.toLowerCase()} в маленьку мисочку — це соус, щоб вмочувати`,1,'мисочка стоїть поруч зі шпажками'));if(a==='y')o.push(P('Перед їжею знімай шматочки з палички виделкою на тарілку',1,'палички прибрані, їси з тарілки'));return o}},
+{n:'Салат-сюрприз',need:x=>solid(x).length>=2,steps:(x,a)=>{const j=jar(x);return[P('Склади всі продукти в глибоку миску',1,'усе в мисці'),j?P(`Заправ ${ins(j)} і обережно перемішай двома ложками`,2,'шматочки перемішані й не пом’яті'):P('Обережно перемішай двома ложками',2,'шматочки перемішані й не пом’яті')]}},
+{n:'Тост-зірка',need:x=>x.some(i=>i.id==='bread')&&solid(x).length>=2,steps:(x,a)=>{const j=jar(x),o=[];if(j)o.push(P(`Намаж хліб ${ins(j)} тонким шаром`,1,'шар рівний, хліб не розмок'));o.push(P('Виклади решту продуктів зверху шарами — від більших до менших',3,'тримаєш тост — нічого не падає'));o.push(a==='y'?P('Виріж формочкою зірку прямо з готового тосту',1,'зірка ціла, краї рівні'):P('Розріж тост навскіс на два трикутники',1,'трикутники тримають начинку'));return o}},
+{n:'Рол-ракета',need:x=>x.some(i=>i.id==='lavash')&&x.length>=2,steps:(x,a)=>{const j=jar(x),o=[];if(j)o.push(P(`Намаж лаваш ${ins(j)}`,1,'шар тонкий, лаваш не рветься'));o.push(P('Розклади начинку смужкою вздовж одного краю лаваша',3,'начинка не доходить до країв'));o.push(P('Щільно закрути рол, підгинаючи боки',2,'рол не розгортається'));o.push(a==='y'?P('Дорослий наріже рол на шматочки',2,'шматочки тримають форму',{adult:1}):P('Наріж рол навскіс на шматочки',2,'шматочки тримають форму'));return o}},
+{n:'Боул-планета',need:x=>x.some(i=>i.sh==='grain'),steps:(x,a)=>{const g=x.find(i=>i.sh==='grain'),j=jar(x),o=[P(`Наповни миску ${ins(g)} приблизно до половини`,1,'крупа тепла, а не гаряча'),P('Розклади решту продуктів зверху секторами, як планети на орбіті',3,'кожен продукт видно окремо')];if(j)o.push(P(`Полий зверху ${ins(j)}`,1,'соус лежить по центру'));return o}},
+{n:'Парфе в склянці',need:x=>x.some(i=>i.id==='yogurt'||i.id==='sourcream')&&x.some(i=>i.c==='fruit')&&!x.some(i=>['chicken','salmon','ham'].includes(i.id)),steps:(x,a)=>{const j=x.find(i=>i.id==='yogurt'||i.id==='sourcream'),t=x.filter(i=>i.c==='treat'&&i.sh!=='jar'),o=[P(`Збери у склянці шари: ${j.n.toLowerCase()}, фрукти, і знову ${j.n.toLowerCase()}`,4,'шари видно крізь склянку')];if(t.length)o.push(P('Посип зверху: '+t.map(i=>i.n.toLowerCase()).join(' і '),1,'посипка лежить зверху, не провалилась'));o.push(P('Постав склянку в холодильник',10,'склянка холодна, шари не змішались'));return o}}
+];
+
+function gen(c){const a=c.age||s.age||'o',r=rng(c.seed),x=c.sel.map(id=>IM[id]).filter(Boolean);
+ const N0=makeName(x,r,c.avoid||[]),name=c.name||N0.name,noun=N0.noun;
+ const tp=pk(r,TPL.filter(t=>t.need(x)));
+ const prep=x.map(i=>Object.assign({i},st(i,a))).sort((p,q)=>(q.heat?1:0)-(p.heat?1:0)||q.t-p.t);
+ const pre=[P('Помий руки з милом і протри стіл',2,'руки чисті й сухі, на столі нічого зайвого',{h:'Чисті руки'})];
+ if(prep.some(p=>p.raw))pre.push(P('Для сирого м’яса чи риби візьми окрему дошку й ніж. Після них знову помий руки',1,'сире м’ясо не торкалося інших продуктів',{h:'Окрема дошка'}));
+ const asm=tp.steps(x,a,r);const total=[...pre,...prep,...asm].reduce((n,p)=>n+p.t,0);
+ const al=[...new Set(x.flatMap(i=>i.al))];
+ return{name,noun,tp,pre,prep,asm,total,al,x,a,n:pre.length+prep.length+asm.length}}
+
+const $=id=>document.getElementById(id);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+let q=[];function say(m){q.push(m);if(q.length===1)flush()}
+function flush(){if(!q.length)return;toast(q[0]);setTimeout(()=>{q.shift();flush()},2800)}
+
+function addXP(n){const b=lvl(s.xp);s.xp+=n;let ch=true;while(ch){ch=false;const L=lvl(s.xp);for(const c of CH){if(s.done.includes(c.id)||c.l>L)continue;if(c.p()>=c.g){s.done.push(c.id);s.xp+=c.xp;say(`Челендж «${c.n}» виконано! +${c.xp} досвіду`);ch=true}}}
+ const a=lvl(s.xp);if(a>b)say(`Новий рівень: ${LV[a][1]}!`);save()}
+function track(c){const x=c.sel.map(id=>IM[id]);if(x.length===3)s.f.min3=1;if(x.filter(i=>i.c==='veg').length>=2)s.f.veg2=1;if(new Set(x.map(i=>i.c)).size>=4)s.f.rainbow=1;s.bestRemix=Math.max(s.bestRemix,c.remix||0)}
+const isSaved=c=>s.saved.some(v=>v.seed===c.seed&&v.sel.join()===c.sel.join());
+
+function lvChip(){const k=lvl(s.xp),a=LV[k][0],b=LV[k+1]?LV[k+1][0]:a+1,p=LV[k+1]?Math.round((s.xp-a)/(b-a)*100):100;
+ return`<button class="lv" data-a="tab" data-v="ch" aria-label="Рівень ${k+1}, ${LV[k][1]}"><b>${k+1}</b><span class="bar"><i style="width:${p}%"></i></span></button>`}
+
+function pot(){const pos=[[160,52],[110,64],[210,64],[136,24],[184,24],[84,36],[236,36],[160,4]],more=s.sel.length-8;
+ const tks=s.sel.slice(0,8).map((id,k)=>{const[x,y]=pos[k];return`<g class="tk" style="animation-delay:${k*.35}s"><svg x="${x-28}" y="${y-28}" width="56" height="56" viewBox="0 0 100 100">${shape(IM[id])}</svg></g>`}).join('');
+ return`<svg class="pot" id="pot" viewBox="0 0 320 236" role="img" aria-label="Казан, у ньому продуктів: ${s.sel.length}">
+<defs><radialGradient id="gl" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FF7A1A"/></radialGradient></defs>
+<ellipse cx="160" cy="96" rx="156" ry="64" fill="#FF7A1A" opacity=".14"/>
+<g class="fl"><path d="M124 232q-12-18 4-34 2 10 8 12 2-16 18-24-2 18 8 24 4-10 14-14 6 18-6 36z" fill="#FF7A1A"/><path d="M144 232q-4-12 6-20 2 8 8 8 2-8 10-12 2 14-2 24z" fill="#FFD166"/></g>
+<path d="M92 196l-12 30M228 196l12 30" stroke="#07100D" stroke-width="10" stroke-linecap="round"/>
+<path d="M40 108q-24 4-22 22M280 108q24 4 22 22" stroke="#2C3B35" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M44 96q-4 106 116 110 120-4 116-110z" fill="#1C2925"/>
+<path d="M66 124q10 56 66 70" stroke="#fff" stroke-opacity=".08" stroke-width="10" fill="none" stroke-linecap="round"/>
+<ellipse cx="160" cy="96" rx="122" ry="26" fill="#34463E"/>
+<g class="liq"><ellipse cx="160" cy="98" rx="106" ry="18" fill="url(#gl)"/></g>
+<circle class="b" cx="122" cy="96" r="5" fill="#FFE08A"/><circle class="b" style="animation-delay:.8s" cx="194" cy="98" r="4" fill="#FFE08A"/><circle class="b" style="animation-delay:1.6s" cx="158" cy="100" r="6" fill="#FFE08A"/>
+${tks}${more>0?`<circle cx="272" cy="18" r="20" fill="#FF7A1A"/><text x="272" y="24" text-anchor="middle" fill="#1A0E04" font-family="Unbounded,sans-serif" font-size="15" font-weight="700">+${more}</text>`:''}${s.sel.length?'':'<text x="160" y="58" text-anchor="middle" fill="#fff" opacity=".75" font-family="Nunito,sans-serif" font-size="16" font-weight="800">Кинь сюди продукти</text>'}
+</svg>`}
+
+function tile(i){const on=s.sel.includes(i.id);return`<button class="tile ${on?'on':''}" data-a="pick" data-v="${i.id}" aria-pressed="${on}">${tok(i)}<span class="n">${nm(i)}</span>${i.al.length?`<span class="wa" aria-label="Алерген: ${i.al.map(k=>AL[k]).join(', ')}">${ic('warn')}</span>`:''}</button>`}
+
+function home(){const cats=s.custom.length?[...CATS,['mine','Мої']]:CATS;if(cat==='mine'&&!s.custom.length)cat='all';
+ const list=allIng().filter(i=>avail(i)&&(cat==='all'||(cat==='mine'?i.custom:i.c===cat))),n=s.sel.length;
+ const hint=n<2?(n?'Додай ще хоча б один продукт':'Обери все, що є вдома, — скільки завгодно'):n>6?`У казані ${n} продуктів — Шеф підкаже, що можна прибрати`:`У казані ${n} — можна варити або додати ще`;
+ return`<header class="top"><span class="logo">${chef(30)}Чарівний казан</span>${lvChip()}</header>
+<section class="hero"><h1>Що зваримо на свято?</h1>${pot()}
+<div class="picked">${s.sel.map(id=>`<button class="chip" data-a="pick" data-v="${id}" aria-label="Прибрати ${nm(IM[id])}">${nm(IM[id])}${ic('x')}</button>`).join('')}</div>
+<button class="brew" data-a="brew" ${n<2?'disabled':''}>${ic('pot')}Зварити страву</button><p class="hint">${hint}</p></section>
+<section class="sec"><h2>Комора</h2><div class="cats scroll">${cats.map(([k,v])=>`<button class="cat ${cat===k?'on':''}" data-a="cat" data-v="${k}">${v}</button>`).join('')}</div>
+<div class="grid"><button class="tile new" data-a="newOpen"><span class="plus">${ic('plus')}</span><span class="n">Додати продукт</span></button>${list.map(tile).join('')}</div></section>
+<section class="sec"><h2>Поради Шефа Ложки</h2><div class="tips scroll">${TIPS.map(t=>`<article class="tip">${chef(44)}<p>${t}</p></article>`).join('')}</div></section>`}
+
+function coll(){return`<div class="ph"><h1>Колекція</h1><p>${s.saved.length?`Страв у книзі: ${s.saved.length}`:'Твоя книга рецептів'}</p></div>`+
+ (s.saved.length?`<div class="cl">${s.saved.map((v,k)=>`<div class="cc"><button class="tx" data-a="open" data-v="${k}" style="display:flex;align-items:center;gap:0;flex:1;text-align:left"><span class="stk">${v.sel.slice(0,3).map(id=>tok(IM[id])).join('')}</span><span class="tx"><b>${v.name}</b><span>${v.tp} · ≈ ${v.total} хв</span></span></button><button class="del" data-a="del" data-v="${k}" aria-label="Видалити ${v.name}">${ic('x')}</button></div>`).join('')}</div>`
+ :`<div class="empty">${chef(96)}<p>Тут житимуть твої страви. Звари щось у казані й натисни закладку на рецепті.</p><button class="brew" data-a="tab" data-v="home">До казана</button></div>`)}
+
+function chs(){const k=lvl(s.xp),a=LV[k][0],nx=LV[k+1],p=nx?Math.round((s.xp-a)/(nx[0]-a)*100):100;
+ return`<div class="ph"><h1>Челенджі</h1><p>Досвід дають страви з казана, ремікси й приготовані страви. Нові челенджі відкриваються з рівнем.</p></div>
+<div class="lvc"><div class="big">${k+1}</div><div style="flex:1"><h2>${LV[k][1]}</h2><div class="bar"><i style="width:${p}%"></i></div><p>${nx?`До рівня «${nx[1]}» — ${nx[0]-s.xp} досвіду`:'Найвищий рівень. Ти легенда!'}</p></div></div>
+<div class="chl">${CH.map(c=>{const d=s.done.includes(c.id),lk=c.l>k,v=Math.min(c.p(),c.g);return`<div class="ch ${d?'dn':''} ${lk?'lk':''}"><div class="ico">${ic(d?'check':lk?'lock':'star')}</div><div class="tx"><b>${c.n}</b><p>${lk?`Відкриється на рівні «${LV[c.l][1]}»`:c.d}</p>${lk||d?'':`<div class="bar"><i style="width:${v/c.g*100}%"></i></div>`}</div><span class="xp">+${c.xp}</span></div>`}).join('')}</div>`}
+
+function prof(){return`<div class="ph"><h1>Мій профіль</h1><p>${LV[lvl(s.xp)][1]} · досвід ${s.xp}</p></div><div class="pc">
+<div class="pcard"><h3>Вік</h3><div class="seg">${Object.entries(AGES).map(([k,v])=>`<button class="${s.age===k?'on':''}" data-a="setAge" data-v="${k}">${v.n}</button>`).join('')}</div><p class="small" style="margin-top:10px">${AGES[s.age].d}. Інструменти: ${AGES[s.age].tools.join(', ').toLowerCase()}.</p></div>
+<div class="pcard"><h3>Що для мене важливо</h3><div class="seg">${Object.entries(GOALS).map(([k,v])=>`<button class="${s.goal===k?'on':''}" data-a="setGoal" data-v="${k}">${v.n}</button>`).join('')}</div></div>
+${s.age==='y'?`<div class="pcard"><h3>Алергени — налаштовує дорослий</h3><p style="margin-bottom:10px">Позначені продукти зникають із комори.</p><div class="algs" style="margin:0">${Object.entries(AL).map(([k,v])=>`<button class="alg ${s.allergy.includes(k)?'on':''}" data-a="alg" data-v="${k}" aria-pressed="${s.allergy.includes(k)}">${v}</button>`).join('')}</div></div>`
+:`<div class="pcard"><h3>Алергени</h3><p>Продукти з алергенами мають червоний значок, а рецепт показує попередження. Якщо в тебе алергія — зроби ремікс без цього продукту.</p></div>`}
+${s.custom.length?`<div class="pcard"><h3>Мої продукти</h3>${s.custom.map(c=>`<div class="my"><span class="mt sm">${tok(IM[c.id])}</span><span class="tx"><b>${c.n}</b><span>${TYPES[c.type].n}${c.al.length?' · '+c.al.map(k=>AL[k]).join(', '):''}</span></span><button class="del" data-a="cdel" data-v="${c.id}" aria-label="Видалити ${c.n}">${ic('x')}</button></div>`).join('')}</div>`:''}
+<div class="pcard"><h3>Про цю версію</h3><p class="small">Це прототип. Рецепти складаються з продуктів і шаблонів у самому застосунку; у повній версії їх генеруватиме ШІ з тими самими правилами безпеки. Рівні, досвід і челенджі — орієнтовні числа.</p></div>
+<button class="reset" data-a="reset">${resetArm?'Точно? Натисни ще раз':'Почати все спочатку'}</button></div>`}
+
+function onb(){const dots=n=>`<div class="dots">${[0,1,2,3].slice(0,s.age==='y'?4:3).map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div>`;
+ if(step===0)return`<div class="onb">${chef(120)}<h1>Чарівний казан</h1><p class="l">Кидай продукти в казан — отримуй святкові рецепти з чудернацькими назвами. Готуй, збирай колекцію й проходь челенджі.</p><div class="go"><button class="brew" data-a="next">Почати</button></div></div>`;
+ if(step===1)return`<div class="onb">${dots(1)}<h2>Скільки тобі років?</h2><p class="l">Від цього залежать інструменти й складність рецептів.</p><div class="opts">${Object.entries(AGES).map(([k,v])=>`<button class="opt ${s.age===k?'on':''}" data-a="age" data-v="${k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div></div>`;
+ if(step===2)return`<div class="onb">${dots(2)}<h2>Що для тебе зараз важливо?</h2><div class="opts">${Object.entries(GOALS).map(([k,v])=>`<button class="opt ${s.goal===k?'on':''}" data-a="goal" data-v="${k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>
+${s.goal==='lose'?`<div class="note">${chef(48)}<p>Круто, що дбаєш про себе! Твоє тіло ще росте, тому тут не буде дієт і підрахунку калорій. Будуть легкі страви й корисні звички. А про вагу найкраще поговорити з батьками або лікарем.</p></div>`:''}
+<div class="go"><button class="brew" data-a="next" ${s.goal?'':'disabled'}>Далі</button></div></div>`;
+ return`<div class="onb">${dots(3)}<h2>Екран для дорослого</h2><p class="l">Позначте продукти, на які в дитини алергія, — вони зникнуть із комори. Якщо алергії немає, просто натисніть «Готово».</p>
+<div class="algs">${Object.entries(AL).map(([k,v])=>`<button class="alg ${s.allergy.includes(k)?'on':''}" data-a="alg" data-v="${k}" aria-pressed="${s.allergy.includes(k)}">${v}</button>`).join('')}</div>
+<div class="go"><button class="brew" data-a="finish">Готово</button></div></div>`}
+
+function advise(x,a){const o=[],has=id=>o.some(q=>q.id===id),add=(i,w)=>{if(!has(i.id)&&o.length<3&&x.length-o.length>2)o.push({id:i.id,why:w})};
+ const sav=x.some(i=>['chicken','salmon','tuna','ham'].includes(i.id)||i.type==='meat'||i.type==='fish');
+ if(sav)x.filter(i=>['chocolate','honey','raisins','coconut'].includes(i.id)).forEach(i=>add(i,'солодке з м’ясом чи рибою — смак для дуже сміливих'));
+ const b=x.filter(i=>i.c==='base');b.slice(1).forEach(i=>add(i,`вже є ${b[0].n.toLowerCase()} — дві основи зроблять страву важкою`));
+ const j=x.filter(i=>i.sh==='jar'&&i.id!=='honey');j.slice(1).forEach(i=>add(i,`одного соусу досить — вже є ${j[0].n.toLowerCase()}`));
+ if(x.length-o.length>6){const cnt={};x.forEach(i=>cnt[i.c]=(cnt[i.c]||0)+1);
+  x.filter(i=>!has(i.id)).sort((p,q)=>cnt[q.c]-cnt[p.c]||st(q,a).t-st(p,a).t).forEach(i=>{if(x.length-o.length>6)add(i,cnt[i.c]>2?`у страві вже ${cnt[i.c]} продукти з групи «${CN[i.c]}» — смаки змішаються`:'продуктів багато — без нього смак буде яскравішим')})}
+ return o}
+function stepCard(p,lead,title){return`<li class="st"><div class="sh"><span class="lead">${lead}</span><div><b>${title}</b><p>${p.a}</p></div></div>
+<div class="tags"><span class="tm">${ic('clock')}${p.t} хв</span>${p.adult?`<span class="ad">${ic('me')}Поклич дорослого</span>`:''}${p.heat?`<span class="ht">${ic('fire')}Гаряче</span>`:''}${p.i&&p.i.al.length?`<span class="ag">${ic('warn')}${p.i.al.map(k=>AL[k]).join(', ')}</span>`:''}</div>
+<p class="rd">${ic('check')}<span><b>Готово, коли</b> ${p.r}</span></p></li>`}
+
+function recipe(){const R=gen(cur),sv=isSaved(cur),e=EAT[s.goal||'light'];
+ const noProt=s.goal==='form'&&!R.x.some(i=>i.c==='prot');
+ return`<div class="rh"><div class="rbar"><button class="ib" data-a="close" aria-label="Назад">${ic('back')}</button><button class="ib ${sv?'on':''}" data-a="save" aria-label="${sv?'Прибрати з колекції':'Зберегти в колекцію'}" aria-pressed="${sv}">${ic('mark')}</button></div>
+<p class="kind">${R.tp.n} · ${AGES[R.a].n}</p><h1>${R.name}</h1>
+<div class="meta"><span>${ic('clock')}≈ ${R.total} хв</span><span>${ic('check')}${R.n} кроків</span></div>
+<p class="mixl">Ремікс: прибери або додай продукт</p>
+<div class="mix">${cur.sel.map(id=>`<span class="mt">${tok(IM[id])}${cur.sel.length>2?`<button class="x" data-a="rm" data-v="${id}" aria-label="Прибрати ${nm(IM[id],R.a)}">${ic('x')}</button>`:''}</span>`).join('')}<button class="mt add" data-a="addOpen" aria-label="Додати продукт">${ic('plus')}</button></div>
+<button class="ghost" data-a="reroll">${ic('mix')}Перемішати ще раз</button></div>
+<div class="rb">
+${R.al.length?`<div class="alert">${ic('warn')}<p><b>Може викликати алергічну реакцію:</b> ${R.al.map(k=>AL[k]).join(', ')}. Якщо в тебе алергія на щось із цього — прибери продукт через ремікс.</p></div>`:''}
+${(()=>{const adv=advise(R.x,R.a);return adv.length?`<div class="adv"><div class="advh">${chef(44)}<p><b>Шеф радить</b>Можна готувати з усім — це їстівно. Але страва вийде смачнішою, якщо прибрати:</p></div>${adv.map(q=>`<button class="advb" data-a="rm" data-v="${q.id}"><span class="mt sm">${tok(IM[q.id])}</span><span class="tx"><b>Прибрати «${nm(IM[q.id],R.a)}»</b>${q.why}</span>${ic('x')}</button>`).join('')}</div>`:''})()}
+<div class="tools">${AGES[R.a].tools.map(t=>`<span>${t}</span>`).join('')}</div>
+<h2>Підготуй продукти</h2><ol class="steps">${R.pre.map(p=>stepCard(p,ic('check'),p.h)).join('')}${R.prep.map(p=>stepCard(p,tok(p.i),nm(p.i,R.a))).join('')}</ol>
+<h2>Збираємо страву</h2><ol class="steps">${R.asm.map((p,k)=>stepCard(p,k+1,`Крок ${k+1}`)).join('')}</ol>
+<h2>Як і коли їсти</h2><div class="eat"><p><b>Коли</b>${e.when}</p><p><b>Як</b>${e.how}${noProt?' Хочеш більше енергії для спорту — зроби ремікс і додай щось білкове.':''}</p></div>
+<div class="say">${chef(48)}<p>${TIPS[cur.seed%TIPS.length]}</p></div>
+</div>
+<div class="cta">${cur.cooked?`<span class="done">${ic('check')}Приготовано! Смачного</span>`:`<button class="brew" data-a="cooked">Я приготував! +20 досвіду</button>`}</div>`}
+
+const SW=['#FF7A1A','#E63946','#3E9B47','#F4B400','#7B2D8E','#2B7BB9','#8B5A2B','#E86FA0'];
+let nf=null;
+const algBtns=f=>Object.entries(AL).map(([k,v])=>`<button class="alg ${f.al.includes(k)?'on':''}" data-a="nAlg" data-v="${k}" aria-pressed="${f.al.includes(k)}">${v}</button>`).join('');
+const prev=f=>tok(mk(Object.assign({},f,{id:'p',n:f.n.trim()||'?',type:f.type||'raw'})));
+function newForm(){const f=nf,hd=`<div class="addp" role="dialog" aria-label="Додати продукт"><header><h2>Додати продукт</h2><button class="ib" data-a="addClose" aria-label="Закрити">${ic('x')}</button></header>`;
+ if(f.stage==='loading')return hd+`<div class="think">${chef(72)}<p>Шеф Ложка кладе «${f.n}» у комору…</p><span class="dots3"><i></i><i></i><i></i></span></div></div>`;
+ if(f.stage==='result'){const sf=f.type==='meat'||f.type==='fish';return hd+`<p class="okm">${ic('check')}Додано в комору, група «${CN[f.c]}»</p><div class="res"><span class="mt big">${prev(f)}</span><div><b>${f.n}</b><span>${CN[f.c]} · ${TYPES[f.type].n}</span></div></div>
+${f.note?`<div class="say">${chef(40)}<p>${f.note}</p></div>`:''}
+<div class="kv">${sf?`<p><b>Як готувати</b>Тільки за правилами для сирого ${f.type==='meat'?'м’яса':'риби'}: окрема дошка, повне просмаження, перевірка всередині. Молодшим — разом з дорослим.</p>`
+ :f.prep?`<p><b>${f.type==='boil'?'Як приготувати':'Як підготувати'}</b>${f.prep.a} <span class="tm2">${f.prep.t} хв</span></p><p><b>Готово, коли</b>${f.prep.r}</p>`
+ :`<p><b>Як підготувати</b>${TYPES[f.type].n}. Кроки й ознаки готовності з’являться в рецепті.</p>`}
+<p><b>Алергени</b>${f.al.length?`<span class="alw">${ic('warn')}${f.al.map(k=>AL[k]).join(', ')}</span>`:'не знайдено'}</p></div>
+<p class="fs src">${f.src==='ai'?'Розпізнав Шеф Ложка. Якщо сумніваєшся — перевір з дорослим.':'Знайдено в словнику застосунку. Перевір з дорослим.'}</p>
+<p class="err" id="nfErr" role="alert"></p>
+<button class="brew wide" data-a="nToPot">${ic('pot')}Кинути в казан</button><button class="ghost2" data-a="addClose">Готово</button><button class="ghost2" data-a="nFix">Щось не так — виправити</button></div>`}
+ if(f.stage==='manual')return hd+`<div class="nfp"><span class="mt big" id="nfPrev">${prev(f)}</span><label class="fl2"><span>Назва</span><input id="nfName" maxlength="24" value="${f.n}" autocomplete="off"></label></div>
+${f.msg?`<div class="say">${chef(40)}<p>${f.msg}</p></div>`:''}
+<h3 class="fh">Як його готувати?</h3><p class="fs">Від цього залежать кроки, час і ознаки готовності в рецепті.</p>
+<div class="opts2">${Object.entries(TYPES).map(([k,v])=>`<button class="o2 ${f.type===k?'on':''}" data-a="nType" data-v="${k}" aria-pressed="${f.type===k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>
+<h3 class="fh">Група в коморі</h3><div class="seg5">${CATS.slice(1).map(([k,v])=>`<button class="${f.c===k?'on':''}" data-a="nCat" data-v="${k}">${v}</button>`).join('')}</div>
+<h3 class="fh">Колір</h3><div class="sws">${SW.map((c,k)=>`<button class="sw ${f.col===c?'on':''}" style="background:${c}" data-a="nCol" data-v="${c}" aria-label="Колір ${k+1}" aria-pressed="${f.col===c}"></button>`).join('')}</div>
+<h3 class="fh">Алергени</h3><p class="fs">Познач усе, що може бути в продукті.</p>
+<div class="algs2" id="nfAl">${algBtns(f)}</div>
+<p class="err" id="nfErr" role="alert"></p>
+<button class="brew wide" data-a="nSave">Додати в комору</button></div>`;
+ return hd+`<p class="fs" style="font-size:15px">Напиши, що є вдома, — Шеф сам покладе продукт у потрібну групу й підкаже, як його готувати.</p>
+<div class="nfp"><label class="fl2"><span>Назва продукту</span><input id="nfName" maxlength="24" value="${f.n}" placeholder="Наприклад, авокадо" autocomplete="off" enterkeyhint="go"></label></div>
+<p class="err" id="nfErr" role="alert"></p>
+<button class="brew wide" data-a="nGo">${ic('plus')}Додати</button></div>`}
+let SAMPLE=null;
+if(window.claude&&claude.use)claude.use('sample').then(x=>{SAMPLE=x}).catch(()=>{});
+async function analyze(){const n=nf.n.trim(),err=$('nfErr');
+ if(n.length<2){err.textContent='Напиши назву — хоча б 2 літери';return}
+ const dup=allIng().find(i=>i.n.toLowerCase()===n.toLowerCase());if(dup){err.textContent=`«${dup.n}» уже є в коморі`;return}
+ const tok_=nf.tk=Date.now();nf.stage='loading';openForm();let r=null,src='dict';
+ if(SAMPLE){try{r=norm(await SAMPLE.json(ASK(n)),n);src='ai'}catch(e){if(e&&e.code==='not_granted')SAMPLE=null;r=null}}
+ if(!nf||nf.tk!==tok_)return;
+ if(r&&r.food===false){nf.stage='input';openForm();$('nfErr').textContent='Здається, це не їжа. Спробуй іншу назву';return}
+ if(r&&r.kids===false){nf.stage='input';openForm();$('nfErr').textContent='Цей продукт не підходить для дитячих рецептів';return}
+ if(!r){r=local(n);src='dict'}
+ if(!r){Object.assign(nf,{stage:'manual',type:null,c:'veg',al:guess(n),prep:null,note:'',msg:'Шеф не впізнав цей продукт. Обери разом з дорослим, як його готувати.'});openForm();return}
+ if(allIng().some(i=>i.n.toLowerCase()===r.n.toLowerCase())){nf.stage='input';openForm();$('nfErr').textContent=`«${r.n}» уже є в коморі`;return}
+ Object.assign(nf,r,{stage:'result',src});const id='c'+Date.now();nf.editId=id;
+ s.custom.push({id,n:nf.n,c:nf.c,col:nf.col,type:nf.type,al:[...nf.al],prep:nf.prep||null,note:nf.note||''});rebuild();cat='mine';save();render();openForm()}
+function openForm(){const w=$('add');w.innerHTML=newForm();w.hidden=false}
+
+function addSheet(){const list=allIng().filter(i=>avail(i)&&!cur.sel.includes(i.id));
+ return`<div class="addp" role="dialog" aria-label="Додати продукт"><header><h2>Додати в ремікс</h2><button class="ib" data-a="addClose" aria-label="Закрити">${ic('x')}</button></header><div class="grid">${list.map(i=>`<button class="tile" data-a="add" data-v="${i.id}">${tok(i)}<span class="n">${nm(i,cur.age)}</span>${i.al.length?`<span class="wa">${ic('warn')}</span>`:''}</button>`).join('')}</div></div>`}
+
+const NAV=[['home','Казан','pot'],['coll','Колекція','book'],['ch','Челенджі','cup'],['me','Профіль','me']];
+function render(){const app=$('app'),nav=$('nav');
+ if(!s.onb){app.innerHTML=onb();nav.hidden=true;return}
+ nav.hidden=false;
+ app.innerHTML=tab==='home'?home():tab==='coll'?coll():tab==='ch'?chs():prof();
+ nav.innerHTML=NAV.map(([k,v,i])=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}" ${tab===k?'aria-current="page"':''}>${ic(i)}${v}</button>`).join('')}
+function renderSheet(){const sh=$('sheet');if(!cur){sh.hidden=true;document.body.style.overflow='';return}sh.hidden=false;sh.innerHTML=recipe();document.body.style.overflow='hidden'}
+function nameIt(c){c.name=null;const R0=gen(Object.assign({},c,{avoid:s.recentN||[]}));c.name=R0.name;s.recentN=[R0.noun,...(s.recentN||[])].slice(0,20)}
+function openCur(c){if(!c.name)nameIt(c);cur=c;track(cur);$('sheet').scrollTop=0;renderSheet()}
+function remix(){cur.seed=newSeed();nameIt(cur);cur.remix=(cur.remix||0)+1;cur.cooked=false;track(cur);if(cur.remix<=5)addXP(2);else save();renderSheet()}
+
+const A={
+next(){if(step===2&&s.age!=='y'){A.finish();return}step++;render();window.scrollTo(0,0)},
+age(v){s.age=v;save();step=2;render()},
+goal(v){s.goal=v;save();render()},
+alg(v){const k=s.allergy.indexOf(v);k<0?s.allergy.push(v):s.allergy.splice(k,1);s.sel=s.sel.filter(id=>avail(IM[id]));save();render()},
+finish(){s.onb=true;save();render();window.scrollTo(0,0)},
+tab(v){tab=v;resetArm=false;if(cur){cur=null;renderSheet()}render();window.scrollTo(0,0)},
+cat(v){cat=v;render()},
+pick(v){const k=s.sel.indexOf(v);if(k>=0)s.sel.splice(k,1);else s.sel.push(v);save();render()},
+brew(){if(s.sel.length<2)return;const p=$('pot');p&&p.classList.add('brewing');
+ const go=()=>{s.brews++;openCur({sel:[...s.sel],seed:newSeed(),remix:0,cooked:false,age:s.age});addXP(5);s.sel=[];save();render()};
+ matchMedia('(prefers-reduced-motion: reduce)').matches?go():setTimeout(go,850)},
+reroll(){remix()},
+newOpen(){nf={n:'',stage:'input',type:null,c:'veg',col:SW[0],al:[],prep:null,note:'',touched:true};openForm();setTimeout(()=>{const i=$('nfName');i&&i.focus()},50)},
+nGo(){analyze()},
+nToPot(){const id=nf&&nf.editId;cat='all';$('add').hidden=true;nf=null;if(id&&!s.sel.includes(id))s.sel.push(id);save();render();window.scrollTo({top:0,behavior:'smooth'});toast('Кинуто в казан')},
+nFix(){nf.stage='manual';nf.msg='';openForm()},
+nType(v){if(v!==nf.type)nf.prep=null;nf.type=v;if(v==='meat'||v==='fish')nf.c='prot';else if(v==='boil'&&nf.c==='fruit')nf.c='base';openForm()},
+nCat(v){nf.c=v;openForm()},
+nCol(v){nf.col=v;openForm()},
+nAlg(v){nf.touched=true;const k=nf.al.indexOf(v);k<0?nf.al.push(v):nf.al.splice(k,1);openForm()},
+nSave(){const n=nf.n.trim(),err=$('nfErr');
+ if(n.length<2){err.textContent='Напиши назву — хоча б 2 літери';return}
+ if(!nf.type){err.textContent='Обери, як цей продукт готувати';return}
+ if(allIng().some(i=>i.id!==nf.editId&&i.n.toLowerCase()===n.toLowerCase())){err.textContent='Такий продукт уже є в коморі';return}
+ const o={n,c:nf.c,col:nf.col,type:nf.type,al:[...nf.al],prep:nf.prep||null,note:nf.note||''},ex=s.custom.find(c=>c.id===nf.editId);
+ if(ex)Object.assign(ex,o);else s.custom.push(Object.assign({id:'c'+Date.now()},o));rebuild();
+ $('add').hidden=true;cat='mine';save();render();toast(`«${n}» тепер у коморі`)},
+cdel(v){if(s.saved.some(x=>x.sel.includes(v))){toast('Цей продукт є у збережених стравах — спершу прибери їх');return}
+ s.custom=s.custom.filter(c=>c.id!==v);s.sel=s.sel.filter(id=>id!==v);rebuild();save();render()},
+rm(v){if(cur.sel.length<=2)return;cur.sel=cur.sel.filter(x=>x!==v);remix()},
+addOpen(){const w=$('add');w.innerHTML=addSheet();w.hidden=false},
+addClose(){$('add').hidden=true;nf=null},
+add(v){$('add').hidden=true;cur.sel.push(v);remix()},
+save(){const R=gen(cur);if(isSaved(cur)){s.saved=s.saved.filter(v=>!(v.seed===cur.seed&&v.sel.join()===cur.sel.join()));toast('Прибрано з колекції');save()}else{s.saved.unshift({sel:[...cur.sel],seed:cur.seed,age:cur.age,name:R.name,tp:R.tp.n,total:R.total});toast('Збережено в колекцію');addXP(0)}renderSheet();render()},
+cooked(){if(cur.cooked)return;cur.cooked=true;s.cooked++;addXP(20);renderSheet();render()},
+close(){cur=null;renderSheet();render()},
+open(v){const x=s.saved[+v];if(x)openCur({sel:[...x.sel],seed:x.seed,remix:0,cooked:false,age:x.age,name:x.name})},
+del(v){s.saved.splice(+v,1);save();render()},
+setAge(v){s.age=v;s.sel=s.sel.filter(id=>avail(IM[id]));save();render()},
+setGoal(v){s.goal=v;save();render();if(v==='lose')toast('Без дієт і цифр — тільки легкі страви й звички')},
+reset(){if(!resetArm){resetArm=true;render();return}try{localStorage.removeItem(KEY)}catch(e){}s=fresh();step=0;tab='home';cur=null;resetArm=false;renderSheet();render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v);else if(e.target.id==='add')$('add').hidden=true});
+document.addEventListener('input',e=>{if(e.target.id!=='nfName'||!nf)return;const v=clean(e.target.value);if(v!==e.target.value)e.target.value=v;nf.n=v;
+ const pv=$('nfPrev');if(pv)pv.innerHTML=prev(nf);$('nfErr').textContent=''});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nfName'){e.preventDefault();if(nf&&nf.stage==='input')analyze();else e.target.blur()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('add').hidden)$('add').hidden=true;else if(cur)A.close()}});
+if(s.onb&&!s.age)s.onb=false;
+render();
+}
+</script>
+</body>
+</html>
