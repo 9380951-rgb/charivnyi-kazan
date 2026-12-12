@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Чарівний казан</title>
-<meta name="claude:search" content="Мобільний застосунок-гра для дітей і підлітків: обираєш продукти, кидаєш у чарівний казан і отримуєш святковий новорічний рецепт із чудернацькою назвою. Кожен крок має час і ознаки готовності, інструменти залежать від віку, алергени позначені. Є ремікси рецептів, колекція страв, челенджі, рівні кухаря і поради Шефа Ложки про спокійне ставлення до їжі.">
+<title>Казан</title>
+<meta name="claude:search" content="Мобільний застосунок-гра для дітей і підлітків: обираєш продукти, кидаєш у казан і отримуєш святковий новорічний рецепт із чудернацькою назвою. Кожен крок має час і ознаки готовності, інструменти залежать від віку, алергени позначені. Є ремікси рецептів, колекція страв, челенджі, рівні кухаря і поради Шефа Ложки про спокійне ставлення до їжі.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
@@ -532,7 +532,7 @@ function tile(i){const on=s.sel.includes(i.id);return`<button class="tile ${on?'
 function home(){const cats=s.custom.length?[...CATS,['mine','Мої']]:CATS;if(cat==='mine'&&!s.custom.length)cat='all';
  const list=allIng().filter(i=>avail(i)&&(cat==='all'||(cat==='mine'?i.custom:i.c===cat))),n=s.sel.length;
  const hint=n<2?(n?'Додай ще хоча б один продукт':'Обери все, що є вдома, — скільки завгодно'):n>6?`У казані ${n} продуктів — Шеф підкаже, що можна прибрати`:`У казані ${n} — можна варити або додати ще`;
- return`<header class="top"><span class="logo">${chef(30)}Чарівний казан</span>${lvChip()}</header>
+ return`<header class="top"><span class="logo">${chef(30)}Казан</span>${lvChip()}</header>
 <section class="hero"><h1>Що зваримо на свято?</h1>${pot()}
 <div class="picked">${s.sel.map(id=>`<button class="chip" data-a="pick" data-v="${id}" aria-label="Прибрати ${nm(IM[id])}">${nm(IM[id])}${ic('x')}</button>`).join('')}</div>
 <button class="brew" data-a="brew" ${n<2?'disabled':''}>${ic('pot')}Зварити страву</button><p class="hint">${hint}</p></section>
@@ -559,7 +559,7 @@ ${s.custom.length?`<div class="pcard"><h3>Мої продукти</h3>${s.custom
 <button class="reset" data-a="reset">${resetArm?'Точно? Натисни ще раз':'Почати все спочатку'}</button></div>`}
 
 function onb(){const dots=n=>`<div class="dots">${[0,1,2,3].slice(0,s.age==='y'?4:3).map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div>`;
- if(step===0)return`<div class="onb">${chef(120)}<h1>Чарівний казан</h1><p class="l">Кидай продукти в казан — отримуй святкові рецепти з чудернацькими назвами. Готуй, збирай колекцію й проходь челенджі.</p><div class="go"><button class="brew" data-a="next">Почати</button></div></div>`;
+ if(step===0)return`<div class="onb">${chef(120)}<h1>Казан</h1><p class="l">Кидай продукти в казан — отримуй святкові рецепти з чудернацькими назвами. Готуй, збирай колекцію й проходь челенджі.</p><div class="go"><button class="brew" data-a="next">Почати</button></div></div>`;
  if(step===1)return`<div class="onb">${dots(1)}<h2>Скільки тобі років?</h2><p class="l">Від цього залежать інструменти й складність рецептів.</p><div class="opts">${Object.entries(AGES).map(([k,v])=>`<button class="opt ${s.age===k?'on':''}" data-a="age" data-v="${k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div></div>`;
  if(step===2)return`<div class="onb">${dots(2)}<h2>Що для тебе зараз важливо?</h2><div class="opts">${Object.entries(GOALS).map(([k,v])=>`<button class="opt ${s.goal===k?'on':''}" data-a="goal" data-v="${k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>
 ${s.goal==='lose'?`<div class="note">${chef(48)}<p>Круто, що дбаєш про себе! Твоє тіло ще росте, тому тут не буде дієт і підрахунку калорій. Будуть легкі страви й корисні звички. А про вагу найкраще поговорити з батьками або лікарем.</p></div>`:''}
