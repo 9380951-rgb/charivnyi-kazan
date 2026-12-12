@@ -7,6 +7,8 @@
 - **Capability:** `sample` (сторінка звертається до Claude для розпізнавання продуктів)
 - **Код:** один файл `index.html` (HTML + CSS + JS без бібліотек, стан у `localStorage`, ключ `kazan.v1`)
 - **Мова інтерфейсу:** українська
+- **Репозиторій:** https://github.com/9380951-rgb/charivnyi-kazan (публічний, гілка `main`)
+- **GitHub Pages:** https://9380951-rgb.github.io/charivnyi-kazan/ — публікується з `main` / корінь. Там немає доступу до Claude, тож «Додати продукт» працює лише через словник і ручний вибір.
 
 ---
 
